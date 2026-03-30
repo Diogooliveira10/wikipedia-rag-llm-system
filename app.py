@@ -1,10 +1,12 @@
 import os
-from typing import List
+from typing import TypedDict, List
 
 from dotenv import load_dotenv
 
 from langchain_community.document_loaders import WikipediaLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
 
 # Initial setup
 load_dotenv()
@@ -50,3 +52,16 @@ def split_docs(docs):
     )
     return splitter.split_documents(docs)
 
+# Embeddings + Chroma
+def build_vectorstore(chunks):
+    embeddings = HuggingFaceEmbeddings(
+        model_name="mixedbread-ai/mxbai-embed-large-v1"
+    )
+
+    vectorstore = Chroma.from_documents(
+        documents=chunks,
+        embedding=embeddings,
+        persist_directory="./chroma_wiki_db",
+        collection_name="mini_rag_wikipedia"
+    )
+    return vectorstore
