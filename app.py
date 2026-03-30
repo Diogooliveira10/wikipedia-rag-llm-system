@@ -1,5 +1,5 @@
 import os
-from typing import TypedDict, List
+from typing import List
 
 from dotenv import load_dotenv
 
@@ -65,3 +65,20 @@ def build_vectorstore(chunks):
         collection_name="mini_rag_wikipedia"
     )
     return vectorstore
+
+# Simple similarity test
+def similarity_test(vectorstore, query: str):
+    results = vectorstore.similarity_search(query, k=3)
+
+    print("\n=== SIMILARITY TEST ===")
+    print(f"Question: {query}\n")
+
+    for i, doc in enumerate(results, start=1):
+        source = doc.metadata.get("source", "Wikipedia")
+        topic = doc.metadata.get("topic", "N/A")
+        preview = doc.page_content[:300].replace("\n", " ")
+        print(f"[{i}] Topic: {topic}")
+        print(f"Source: {source}")
+        print(f"Excerpt: {preview}...\n")
+
+    return results
