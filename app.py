@@ -4,6 +4,7 @@ from typing import List
 from dotenv import load_dotenv
 
 from langchain_community.document_loaders import WikipediaLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # Initial setup
 load_dotenv()
@@ -40,3 +41,12 @@ def load_wikipedia_docs(topics: List[str]):
         all_docs.extend(docs)
 
     return all_docs
+
+# Split into chunks
+def split_docs(docs):
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=800,
+        chunk_overlap=150
+    )
+    return splitter.split_documents(docs)
+
