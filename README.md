@@ -122,8 +122,8 @@ Final Answer with Citations
 
 ```bash
 # Clone the repository
-git clone
-cd
+git clone https://github.com/Diogooliveira10/wikipedia-rag-llm-system
+cd wikipedia-rag-llm-system
 
 # Create virtual environment
 python -m venv .venv
