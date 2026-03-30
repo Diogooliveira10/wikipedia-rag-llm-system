@@ -1,5 +1,5 @@
 import os
-from typing import List
+from typing import TypedDict, List
 
 from dotenv import load_dotenv
 
@@ -82,3 +82,10 @@ def similarity_test(vectorstore, query: str):
         print(f"Excerpt: {preview}...\n")
 
     return results
+
+# LangGraph state
+class GraphState(TypedDict):
+    question: str
+    retrieved_docs: list
+    context: str
+    answer: str
