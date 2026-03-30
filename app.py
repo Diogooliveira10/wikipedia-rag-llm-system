@@ -1,6 +1,9 @@
 import os
+from typing import List
 
 from dotenv import load_dotenv
+
+from langchain_community.document_loaders import WikipediaLoader
 
 # Initial setup
 load_dotenv()
@@ -12,3 +15,28 @@ if not OPENAI_API_KEY and not OPENAI_BASE_URL:
     raise ValueError(
         "Please set the OPENAI_API_KEY and OPENAI_BASE_URL environment variables."
     )
+
+# Topic selection
+TOPICS = [
+    "Artificial Intelligence",
+    "History of the Internet",
+]
+
+# Load Wikipedia articles
+def load_wikipedia_docs(topics: List[str]):
+    all_docs = []
+
+    for topic in topics:
+        loader = WikipediaLoader(
+            query=topic,
+            load_max_docs=1,
+            lang="en"
+        )
+        docs = loader.load()
+
+        for doc in docs:
+            doc.metadata["topic"] = topic
+
+        all_docs.extend(docs)
+
+    return all_docs
